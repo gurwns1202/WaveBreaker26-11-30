@@ -1,0 +1,24 @@
+using UnityEngine;
+using UnityEngine.AI;
+
+public class EnemyController : MonoBehaviour
+{
+    [SerializeField] private float _speed;
+    [SerializeField] private Transform _target;
+    [SerializeField] private Rigidbody2D _rigidbody;
+    private void Awake()
+    {
+        _rigidbody = GetComponent<Rigidbody2D>();
+
+    }
+    private void Start()
+    {
+        _target = GameManager.Instance.Player;
+    }
+    private void FixedUpdate()
+    {
+        Vector3 direction = (_target.position - transform.position).normalized;
+        _rigidbody.linearVelocity = direction * _speed;
+    }
+
+}
