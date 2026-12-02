@@ -31,6 +31,8 @@ public class SpawnManager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if(_player == null)
+            return;
         _spawnElapsedTime += Time.deltaTime;
         if(_spawnElapsedTime < _spawnTimer)
         {
@@ -54,6 +56,8 @@ public class SpawnManager : MonoBehaviour
     //Scene 뷰에 반경 원을 그려주는 유니티 함수
     private void OnDrawGizmos()
     {
+        if (_player == null)
+            return;
         Gizmos.color = Color.red;
         Gizmos.DrawWireSphere(_player.transform.position, _spawnMinRadius);
         Gizmos.color = Color.green;
