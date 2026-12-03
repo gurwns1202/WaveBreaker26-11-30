@@ -1,9 +1,11 @@
 using System;
 using UnityEngine;
+using UnityEngine.Pool;
 using Random = UnityEngine.Random;
 
-public class SpawnManager : MonoBehaviour
+public class SpawnManager : Managers<SpawnManager>
 {
+ 
     // 몬스터 Prefab
     [SerializeField] private GameObject _enemyPrefab;
 
@@ -19,13 +21,25 @@ public class SpawnManager : MonoBehaviour
     //스폰 주기
     [SerializeField] private float _spawnTimer = 1;
 
+    //스폰한 몬스터 object pool
+    private ObjectPool<GameObject> _monsterpool;
+
     // 스폰 경과 시간
     private float _spawnElapsedTime = 0;
+    
+
+    override protected void Init()
+    {
+        base.Init();
+        _monsterpool = new ObjectPool<GameObject>(OnCreateMonster,
+            OnGetMonster, 
+            OnReleaseMonster);
+    }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+        _spawnElapsedTime = 0;
     }
 
     // Update is called once per frame
@@ -40,17 +54,40 @@ public class SpawnManager : MonoBehaviour
         }
         // 생성 경과 시간이 생성 시간보다 커지면 0으로 초기화
         _spawnElapsedTime = 0;
+        var monster = _monsterpool.Get();
+        monster.transform.position = GetspawnpositionOnPlayer();
+    }
 
+    private GameObject OnCreateMonster()
+    {
+        var enemy = Instantiate(_enemyPrefab);
+        return enemy;
+    }
+
+    private void OnGetMonster(GameObject monster)
+    {
+        monster.SetActive(true);
+    }
+
+    private void OnReleaseMonster(GameObject monster)
+    {
+        monster.SetActive(false);
+    }
+
+    private Vector2 GetspawnpositionOnPlayer()
+    { 
         //플레이어 중심으로 원을 그려서 그 주변에 랜덤으로 몬스터 생성
         Vector2 randomPosition = Random.insideUnitCircle.normalized * Random.Range(_spawnMinRadius, _spawnMaxRadius);
         // 플레이어의 위치를 더해서 플레이어의 중심으로 해당 포지션을 구한다
         randomPosition.x += _player.transform.position.x;
         randomPosition.y += _player.transform.position.y;
-       
-        
-        //prefab에서 동적으로 하이러라키에 생성해주는 코드
-        var enemy = Instantiate(_enemyPrefab);
-        enemy.transform.position = randomPosition;
+
+        return randomPosition;
+    }
+
+    public void ReleaseMonster(GameObject monster)
+    {
+        _monsterpool.Release(monster);
     }
     
     //Scene 뷰에 반경 원을 그려주는 유니티 함수

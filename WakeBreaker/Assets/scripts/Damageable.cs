@@ -16,7 +16,11 @@ public void TakeDamage(int damage)
         _currenthealth -= damage;
         if (_currenthealth <= 0)
         {
-            Destroy(this.gameObject);
+            gameObject.SetActive(false);
+            if (gameObject.CompareTag("Enemy"))
+            {
+                SpawnManager.Instance.ReleaseMonster(gameObject);
+            }
         }
     }
 
