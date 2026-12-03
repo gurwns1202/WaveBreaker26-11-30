@@ -132,7 +132,7 @@ GameObject:
   - component: {fileID: 186305648}
   - component: {fileID: 186305651}
   m_Layer: 0
-  m_Name: Circle
+  m_Name: Bible
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -243,7 +243,7 @@ Transform:
   m_GameObject: {fileID: 186305647}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1.75, y: -1.44, z: 0}
+  m_LocalPosition: {x: 2.78, y: -2.2, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -753,8 +753,9 @@ GameObject:
   - component: {fileID: 2138167996}
   - component: {fileID: 2138167995}
   - component: {fileID: 2138167999}
-  - component: {fileID: 2138167998}
   - component: {fileID: 2138168000}
+  - component: {fileID: 2138168002}
+  - component: {fileID: 2138167998}
   - component: {fileID: 2138168001}
   m_Layer: 0
   m_Name: Player
@@ -1056,6 +1057,21 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
+--- !u!114 &2138168002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2138167994}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: feddeaa3033634b438230c99fe659fd8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BibleController
+  _weaponPrepab: {fileID: 0}
+  _radius: 2.5
+  _rotateSpeed: 2.5
 --- !u!1001 &1859825025642612767
 PrefabInstance:
   m_ObjectHideFlags: 0
