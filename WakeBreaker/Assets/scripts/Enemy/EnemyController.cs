@@ -22,12 +22,5 @@ public class EnemyController : MonoBehaviour
         Vector3 direction = (_target.position - transform.position).normalized;
         _rigidbody.linearVelocity = direction * _speed;
     }
-    private void OnTriggerEnter2D(Collider2D other)
-    {
-        var Damageable = other.GetComponent<Damageable>();
-        if (Damageable != null)
-        {
-            Damageable.TakeDamage(10);
-        }
-    }
+   
 }

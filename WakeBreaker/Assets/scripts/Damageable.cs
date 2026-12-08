@@ -1,7 +1,7 @@
 ﻿using System;
 using UnityEngine;
 
-public class Damageable : MonoBehaviour
+public class Damageable : MonoBehaviour, IMonsterDataInitializer
 {
 [SerializeField] private int _currenthealth = 100;
 [SerializeField] private int _maxHealth = 100;
@@ -27,10 +27,12 @@ private float _invincibleTimer;
         }
     }
 
-    private void OnEnable()
+    public void Initialize(MonsterDataSo monsterDataSo)
     {
-        _currenthealth = _maxHealth; 
+        _maxHealth = monsterDataSo.Hp;
+        _currenthealth = monsterDataSo.Hp;
     }
+    
 
     public void TakeDamage(int damage)
     {

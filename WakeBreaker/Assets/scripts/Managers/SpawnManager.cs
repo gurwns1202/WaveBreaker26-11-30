@@ -7,7 +7,7 @@ public class SpawnManager : Managers<SpawnManager>
 {
  
     // 몬스터 Prefab
-    [SerializeField] private GameObject _enemyPrefab;
+    [SerializeField]private MonsterDataSo _monsterDataSo;
 
     // Player 오브젝트
     [SerializeField] private GameObject _player;
@@ -60,13 +60,22 @@ public class SpawnManager : Managers<SpawnManager>
 
     private GameObject OnCreateMonster()
     {
-        var enemy = Instantiate(_enemyPrefab);
+        if (_monsterDataSo == null || _monsterDataSo.Prefab == null)   
+            return null;
+    //prefab을 동적으로 하이러라키에 생성해주는 코드    
+    var enemy = Instantiate(_monsterDataSo.Prefab);
         return enemy;
     }
 
     private void OnGetMonster(GameObject monster)
     {
         monster.SetActive(true);
+
+        var monsterDataInitializers = monster.GetComponents<IMonsterDataInitializer>();
+        foreach (var initializer in monsterDataInitializers)
+        {
+            initializer.Initialize(_monsterDataSo);
+        }
     }
 
     private void OnReleaseMonster(GameObject monster)
