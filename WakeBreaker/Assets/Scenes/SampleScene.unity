@@ -10853,6 +10853,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f2ff9c66f969b934a90393afeaddef81, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
+  _stageDataSo: {fileID: 11400000, guid: 25a8a90b57ebb9f4d885dd7ec87c53d6, type: 2}
   Player: {fileID: 2138167997}
 --- !u!4 &866815828
 Transform:
@@ -10930,7 +10931,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5f35c3a968b3c3e439f857cb1852bc25, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpawnManager
-  _enemyPrefab: {fileID: 7361264942160879946, guid: b4a45029f8ce5bf4399994cff233ff0d, type: 3}
+  _monsterDataSo: {fileID: 11400000, guid: 8840a8a9cb4a347449725e55487645e1, type: 2}
   _player: {fileID: 2138167994}
   _spawnMinRadius: 12
   _spawnMaxRadius: 20
@@ -42337,7 +42338,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ChunkGround
   player: {fileID: 2138167997}
   tilemaps:
-  - {fileID: 909102188}
+  - {fileID: 1109761127}
   - {fileID: 909102188}
   - {fileID: 2058094212}
   - {fileID: 845440867}
@@ -42631,6 +42632,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
   speed: 5
+  maxExp: 100
+  currentExp: 0
+  level: 1
 --- !u!114 &2138168000
 MonoBehaviour:
   m_ObjectHideFlags: 0
