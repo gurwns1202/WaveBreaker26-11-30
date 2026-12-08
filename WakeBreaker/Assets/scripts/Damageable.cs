@@ -56,6 +56,11 @@ private float _invincibleTimer;
             if (gameObject.CompareTag("Enemy"))
             {
                 SpawnManager.Instance.ReleaseMonster(gameObject);
+                var playerController = GameManager.Instance.Player.GetComponent<PlayerController>();
+                if (playerController != null)
+                {
+                    playerController.AddExp(10);
+                }
             }
             else
             {

@@ -5,11 +5,15 @@ using UnityEngine.InputSystem;
 public class PlayerController : MonoBehaviour
 {
     [SerializeField] private float speed = 5.0f;
+    [SerializeField] private int maxExp = 100;
+    [SerializeField] private int currentExp = 0;
+    [SerializeField] private int level = 1;
     private Damageable _damageable;
     private Rigidbody2D _rigidbody2D;
-    private Vector2 _input = Vector2.zero;
-
     private Animator _animator;
+    
+    private Vector2 _input = Vector2.zero;
+    
     
     
     void Start()
@@ -64,5 +68,16 @@ public class PlayerController : MonoBehaviour
     private bool IsGameOver()
     {
         return _damageable != null && _damageable.IsDead;
+    }
+
+    public void AddExp(int amount)
+    {
+        currentExp += amount;
+        if (currentExp >= maxExp)
+        {
+            level++;
+            currentExp = 0;
+            maxExp *= 2;
+        }
     }
 }
