@@ -6,6 +6,6 @@ public class MonsterDataSo : ScriptableObject
     public int Hp;
     public int ATK;
     public GameObject Prefab;
-    
-    
+    //보상 Exp GameObject
+    public GameObject ExpPrefab;
 }

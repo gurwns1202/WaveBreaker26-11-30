@@ -5,9 +5,7 @@ using UnityEngine.InputSystem;
 public class PlayerController : MonoBehaviour
 {
     [SerializeField] private float speed = 5.0f;
-    [SerializeField] private int maxExp = 100;
-    [SerializeField] private int currentExp = 0;
-    [SerializeField] private int level = 1;
+    
     private Damageable _damageable;
     private Rigidbody2D _rigidbody2D;
     private Animator _animator;
@@ -70,14 +68,5 @@ public class PlayerController : MonoBehaviour
         return _damageable != null && _damageable.IsDead;
     }
 
-    public void AddExp(int amount)
-    {
-        currentExp += amount;
-        if (currentExp >= maxExp)
-        {
-            level++;
-            currentExp = 0;
-            maxExp *= 2;
-        }
-    }
+    
 }

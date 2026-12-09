@@ -42389,6 +42389,7 @@ GameObject:
   - component: {fileID: 2138167999}
   - component: {fileID: 2138168000}
   - component: {fileID: 2138168003}
+  - component: {fileID: 2138168005}
   - component: {fileID: 2138167998}
   - component: {fileID: 2138168001}
   - component: {fileID: 2138168004}
@@ -42632,9 +42633,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
   speed: 5
-  maxExp: 100
-  currentExp: 0
-  level: 1
 --- !u!114 &2138168000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -42650,6 +42648,7 @@ MonoBehaviour:
   _currenthealth: 100
   _maxHealth: 100
   _invincibleTime: 0.7
+  _rewardDataSo: {fileID: 0}
 --- !u!61 &2138168001
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -42733,6 +42732,19 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &2138168005
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2138167994}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 17a9ad6be3d14e6ba1ff9d41ef947f05, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerExp
+  playerExpProgressDataSO: {fileID: 11400000, guid: 33b378b34ee03784f9c93fc1ba73a19d, type: 2}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
