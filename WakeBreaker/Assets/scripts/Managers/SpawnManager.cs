@@ -1,13 +1,24 @@
 using System;
+using NUnit.Framework;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Pool;
 using Random = UnityEngine.Random;
+using System.Collections.Generic;
 
 public class SpawnManager : Managers<SpawnManager>
 {
+    public enum SpawnType
+    {
+        Monster,
+        RewardItem
+    }
  
     // 몬스터 Prefab
     [SerializeField]private MonsterDataSo _monsterDataSo;
+    
+    //Reward Data
+    [SerializeField] private RewardDataSo _rewardDataSo;
 
     // Player 오브젝트
     [SerializeField] private GameObject _player;
@@ -22,8 +33,12 @@ public class SpawnManager : Managers<SpawnManager>
     [SerializeField] private float _spawnTimer = 1;
 
     //스폰한 몬스터 object pool
-    private ObjectPool<GameObject> _monsterpool;
+    
+    
+    private ObjectPool<GameObject> _rewardItempool;
 
+    private Dictionary<SpawnType, ISpawnStrategy> _spawnStrategies;
+    
     // 스폰 경과 시간
     private float _spawnElapsedTime = 0;
     
@@ -31,9 +46,11 @@ public class SpawnManager : Managers<SpawnManager>
     override protected void Init()
     {
         base.Init();
-        _monsterpool = new ObjectPool<GameObject>(OnCreateMonster,
-            OnGetMonster, 
-            OnReleaseMonster);
+        _spawnStrategies = new Dictionary<SpawnType, ISpawnStrategy>
+        {
+            { SpawnType.Monster,new MonsterSpawnerStrategy(_monsterDataSo)},
+            { SpawnType.RewardItem, new RewardItemSpawnStrategy(_rewardDataSo)}
+        };
     }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -54,35 +71,15 @@ public class SpawnManager : Managers<SpawnManager>
         }
         // 생성 경과 시간이 생성 시간보다 커지면 0으로 초기화
         _spawnElapsedTime = 0;
-        var monster = _monsterpool.Get();
+        var monster = _spawnStrategies[SpawnType.Monster].SpawnObject();
         monster.transform.position = GetspawnpositionOnPlayer();
     }
-
-    private GameObject OnCreateMonster()
+    
+    public ISpawnStrategy GetSpawnStrategy(SpawnType spawnType)
     {
-        if (_monsterDataSo == null || _monsterDataSo.Prefab == null)   
-            return null;
-    //prefab을 동적으로 하이러라키에 생성해주는 코드    
-    var enemy = Instantiate(_monsterDataSo.Prefab);
-        return enemy;
+        return _spawnStrategies[spawnType];
     }
-
-    private void OnGetMonster(GameObject monster)
-    {
-        monster.SetActive(true);
-
-        var monsterDataInitializers = monster.GetComponents<IMonsterDataInitializer>();
-        foreach (var initializer in monsterDataInitializers)
-        {
-            initializer.Initialize(_monsterDataSo);
-        }
-    }
-
-    private void OnReleaseMonster(GameObject monster)
-    {
-        monster.SetActive(false);
-    }
-
+    
     private Vector2 GetspawnpositionOnPlayer()
     { 
         //플레이어 중심으로 원을 그려서 그 주변에 랜덤으로 몬스터 생성
@@ -93,11 +90,8 @@ public class SpawnManager : Managers<SpawnManager>
 
         return randomPosition;
     }
-
-    public void ReleaseMonster(GameObject monster)
-    {
-        _monsterpool.Release(monster);
-    }
+    
+  
     
     //Scene 뷰에 반경 원을 그려주는 유니티 함수
     private void OnDrawGizmos()

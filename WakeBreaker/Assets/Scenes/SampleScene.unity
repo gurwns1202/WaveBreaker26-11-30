@@ -10932,6 +10932,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpawnManager
   _monsterDataSo: {fileID: 11400000, guid: 8840a8a9cb4a347449725e55487645e1, type: 2}
+  _rewardDataSo: {fileID: 11400000, guid: 87f1207622eb8dc49a010fff7241fd55, type: 2}
   _player: {fileID: 2138167994}
   _spawnMinRadius: 12
   _spawnMaxRadius: 20

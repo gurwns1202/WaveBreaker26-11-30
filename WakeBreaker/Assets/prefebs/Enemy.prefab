@@ -197,8 +197,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9decd191e58246a1b49e36140deb5f0b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Damageable
-  _currenthealth: 100
-  _maxHealth: 100
+  _currenthealth: 20
+  _maxHealth: 20
   _invincibleTime: 0.7
   _rewardDataSo: {fileID: 11400000, guid: 87f1207622eb8dc49a010fff7241fd55, type: 2}
 --- !u!114 &7851088331317417673

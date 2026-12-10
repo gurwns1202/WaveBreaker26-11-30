@@ -13,7 +13,9 @@ MonoBehaviour:
   m_Name: RewardData
   m_EditorClassIdentifier: Assembly-CSharp::RewardDataSo
   RewardDatas:
-  - prefab: {fileID: 7745088989330866418, guid: 5e784404cbb05d64fa94841d7290e98e, type: 3}
+  - Id: 1
+    prefab: {fileID: 7745088989330866418, guid: 5e784404cbb05d64fa94841d7290e98e, type: 3}
     weight: 0.95
-  - prefab: {fileID: 7498289788109016471, guid: 0b3bb012b5ddeb04fa55bdad730688a4, type: 3}
+  - Id: 2
+    prefab: {fileID: 7498289788109016471, guid: 0b3bb012b5ddeb04fa55bdad730688a4, type: 3}
     weight: 0.05

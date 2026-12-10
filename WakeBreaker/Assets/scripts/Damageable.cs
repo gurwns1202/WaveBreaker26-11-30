@@ -60,13 +60,14 @@ private float _invincibleTimer;
     {
         if (_rewardDataSo != null)
         {
-            var rewardData = _rewardDataSo.GetRewardData();
-            var rewardObject =  Instantiate(rewardData.prefab);
+            var rewardObject = SpawnManager.Instance.GetSpawnStrategy(SpawnManager.SpawnType.RewardItem)
+                .SpawnObject();
             rewardObject.transform.position = transform.position;
         }
         if (gameObject.CompareTag("Enemy"))
         {
-            SpawnManager.Instance.ReleaseMonster(gameObject);
+            SpawnManager.Instance.GetSpawnStrategy(SpawnManager.SpawnType.Monster)
+                .Release(gameObject);
                 
         }
         else

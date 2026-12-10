@@ -43,6 +43,7 @@ public class RewardDataSo : ScriptableObject
 [Serializable]
 public struct RewardData
 {
+    public int Id;
     public GameObject prefab;
     public float weight;
 }
