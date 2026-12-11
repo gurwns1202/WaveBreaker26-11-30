@@ -6,9 +6,9 @@ public class EnemyController : MonoBehaviour
     [SerializeField] private float _speed;
     [SerializeField] private Transform _target;
     [SerializeField] private Rigidbody2D _rigidbody;
-
+    
     private Animator _animator;
-
+    private Damageable _damageable;
     private void Awake()
     {
         _rigidbody = GetComponent<Rigidbody2D>();
@@ -22,6 +22,11 @@ public class EnemyController : MonoBehaviour
 
     private void FixedUpdate()
     {
+        if (isGameOver())
+        {
+            _rigidbody.velocity = Vector2.zero;
+            return;
+        }
         if (GameManager.Instance.Player == null)
             return;
         Vector3 direction = (_target.position - transform.position).normalized;
@@ -30,8 +35,22 @@ public class EnemyController : MonoBehaviour
 
     private void Update()
     {
+        if (isGameOver())
+        {
+            _rigidbody.velocity = Vector2.zero;
+            return;
+        }
         _animator.SetBool(Constants.IsMovingString, _rigidbody.linearVelocity.sqrMagnitude > 0);
         FlipDirection();
+    }
+
+    private bool isGameOver()
+    {
+        if (_damageable.IsDead)
+            return true;
+        if (GameManager.Instance.Player == null)
+            return true;
+        return false;
     }
 
     private void FlipDirection()
