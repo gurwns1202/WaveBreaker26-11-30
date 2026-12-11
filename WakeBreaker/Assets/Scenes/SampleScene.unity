@@ -42396,7 +42396,7 @@ GameObject:
   - component: {fileID: 2138168004}
   m_Layer: 0
   m_Name: Player
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -42709,7 +42709,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BibleController
   _weaponPrepab: {fileID: 831319565698965941, guid: 3a6122ba40b77bc4e8915443d6272548, type: 3}
-  _radius: 4
+  _radius: 3
   _rotateSpeed: 180
 --- !u!95 &2138168004
 Animator:

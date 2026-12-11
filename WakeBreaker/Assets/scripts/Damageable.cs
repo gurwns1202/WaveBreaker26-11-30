@@ -47,7 +47,7 @@ private float _invincibleTimer;
         _invincibleTimer = _invincibleTime;
         if (_animator != null)
         {
-            _animator.SetTrigger("Hit");
+            _animator.SetTrigger(Constants.Hitstring);
         }
         
         if (_currenthealth <= 0)
@@ -72,7 +72,7 @@ private float _invincibleTimer;
         }
         else
         {
-            _animator.SetBool("Death", true);
+            _animator.SetBool(Constants.Deathstring, true);
         }
     }
 }

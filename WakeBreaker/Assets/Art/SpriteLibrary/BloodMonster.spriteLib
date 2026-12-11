@@ -1,0 +1,152 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &1
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a5e6fedc2472449cead18ef23b5cb30d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.2D.Animation.Runtime::UnityEngine.U2D.Animation.SpriteLibrarySourceAsset
+  m_Library:
+  - m_Name: Idle
+    m_Hash: 1008081451
+    m_CategoryList: []
+    m_OverrideEntries:
+    - m_Name: Idle_1
+      m_Hash: 641084251
+      m_Sprite: {fileID: -2257605604154282516, guid: 82b975692db4d934e94db37d227b3d5a, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: -2257605604154282516, guid: 82b975692db4d934e94db37d227b3d5a, type: 3}
+    - m_Name: Idle_2
+      m_Hash: 1061124833
+      m_Sprite: {fileID: -7174113563196573886, guid: 82b975692db4d934e94db37d227b3d5a, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: -7174113563196573886, guid: 82b975692db4d934e94db37d227b3d5a, type: 3}
+    - m_Name: Idle_3
+      m_Hash: 137906807
+      m_Sprite: {fileID: 6083131136094500501, guid: 82b975692db4d934e94db37d227b3d5a, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 6083131136094500501, guid: 82b975692db4d934e94db37d227b3d5a, type: 3}
+    - m_Name: Idle_4
+      m_Hash: 375185364
+      m_Sprite: {fileID: 3022043373950187307, guid: 82b975692db4d934e94db37d227b3d5a, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 3022043373950187307, guid: 82b975692db4d934e94db37d227b3d5a, type: 3}
+    - m_Name: Idle_5
+      m_Hash: 559673154
+      m_Sprite: {fileID: 8494911643637778408, guid: 82b975692db4d934e94db37d227b3d5a, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 8494911643637778408, guid: 82b975692db4d934e94db37d227b3d5a, type: 3}
+    - m_Name: Idle_6
+      m_Hash: 944946936
+      m_Sprite: {fileID: 7575142762254057108, guid: 82b975692db4d934e94db37d227b3d5a, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 7575142762254057108, guid: 82b975692db4d934e94db37d227b3d5a, type: 3}
+    m_FromMain: 0
+    m_EntryOverrideCount: 6
+  - m_Name: Wark
+    m_Hash: 971172532
+    m_CategoryList: []
+    m_OverrideEntries:
+    - m_Name: Walk_1
+      m_Hash: 496298698
+      m_Sprite: {fileID: -872737835942410802, guid: c94eed7ecc2009c4ebf5d6c06fa9f44d, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: -872737835942410802, guid: c94eed7ecc2009c4ebf5d6c06fa9f44d, type: 3}
+    - m_Name: Walk_2
+      m_Hash: 77446000
+      m_Sprite: {fileID: 8632717868147210833, guid: c94eed7ecc2009c4ebf5d6c06fa9f44d, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 8632717868147210833, guid: c94eed7ecc2009c4ebf5d6c06fa9f44d, type: 3}
+    - m_Name: Walk_3
+      m_Hash: 865766374
+      m_Sprite: {fileID: -71076384153745920, guid: c94eed7ecc2009c4ebf5d6c06fa9f44d, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: -71076384153745920, guid: c94eed7ecc2009c4ebf5d6c06fa9f44d, type: 3}
+    - m_Name: Walk_4
+      m_Hash: 771628613
+      m_Sprite: {fileID: -1099626118576192375, guid: c94eed7ecc2009c4ebf5d6c06fa9f44d, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: -1099626118576192375, guid: c94eed7ecc2009c4ebf5d6c06fa9f44d, type: 3}
+    - m_Name: Walk_5
+      m_Hash: 452538067
+      m_Sprite: {fileID: -2142121854189210963, guid: c94eed7ecc2009c4ebf5d6c06fa9f44d, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: -2142121854189210963, guid: c94eed7ecc2009c4ebf5d6c06fa9f44d, type: 3}
+    - m_Name: Walk_6
+      m_Hash: 66092905
+      m_Sprite: {fileID: 3544056452317635434, guid: c94eed7ecc2009c4ebf5d6c06fa9f44d, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 3544056452317635434, guid: c94eed7ecc2009c4ebf5d6c06fa9f44d, type: 3}
+    - m_Name: Walk_7
+      m_Hash: 888623103
+      m_Sprite: {fileID: -8076822972922448278, guid: c94eed7ecc2009c4ebf5d6c06fa9f44d, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: -8076822972922448278, guid: c94eed7ecc2009c4ebf5d6c06fa9f44d, type: 3}
+    - m_Name: Walk_8
+      m_Hash: 608719470
+      m_Sprite: {fileID: 1843977576330498316, guid: c94eed7ecc2009c4ebf5d6c06fa9f44d, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 1843977576330498316, guid: c94eed7ecc2009c4ebf5d6c06fa9f44d, type: 3}
+    m_FromMain: 0
+    m_EntryOverrideCount: 8
+  - m_Name: Hurt
+    m_Hash: 666872612
+    m_CategoryList: []
+    m_OverrideEntries:
+    - m_Name: Hurt_1
+      m_Hash: 499691303
+      m_Sprite: {fileID: -2182870444036533333, guid: 80f5f077301d0ff4abce5e6432e451e4, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: -2182870444036533333, guid: 80f5f077301d0ff4abce5e6432e451e4, type: 3}
+    - m_Name: Hurt_2
+      m_Hash: 79822493
+      m_Sprite: {fileID: -1285687089710984539, guid: 80f5f077301d0ff4abce5e6432e451e4, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: -1285687089710984539, guid: 80f5f077301d0ff4abce5e6432e451e4, type: 3}
+    - m_Name: Hurt_3
+      m_Hash: 868666891
+      m_Sprite: {fileID: -7428596026729828391, guid: 80f5f077301d0ff4abce5e6432e451e4, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: -7428596026729828391, guid: 80f5f077301d0ff4abce5e6432e451e4, type: 3}
+    - m_Name: Hurt_4
+      m_Hash: 765615016
+      m_Sprite: {fileID: 2818803440080794168, guid: 80f5f077301d0ff4abce5e6432e451e4, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 2818803440080794168, guid: 80f5f077301d0ff4abce5e6432e451e4, type: 3}
+    m_FromMain: 0
+    m_EntryOverrideCount: 4
+  - m_Name: Death
+    m_Hash: 646380074
+    m_CategoryList: []
+    m_OverrideEntries:
+    - m_Name: Death_1
+      m_Hash: 522691314
+      m_Sprite: {fileID: -792133667658823560, guid: 31e742d9fad8a3a4d8a5c5503acc7614, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: -792133667658823560, guid: 31e742d9fad8a3a4d8a5c5503acc7614, type: 3}
+    - m_Name: Death_2
+      m_Hash: 103740232
+      m_Sprite: {fileID: -1540659363887167176, guid: 31e742d9fad8a3a4d8a5c5503acc7614, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: -1540659363887167176, guid: 31e742d9fad8a3a4d8a5c5503acc7614, type: 3}
+    - m_Name: Death_3
+      m_Hash: 824820702
+      m_Sprite: {fileID: 3460962629557216559, guid: 31e742d9fad8a3a4d8a5c5503acc7614, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 3460962629557216559, guid: 31e742d9fad8a3a4d8a5c5503acc7614, type: 3}
+    - m_Name: Death_4
+      m_Hash: 793597565
+      m_Sprite: {fileID: 3115979261655960100, guid: 31e742d9fad8a3a4d8a5c5503acc7614, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 3115979261655960100, guid: 31e742d9fad8a3a4d8a5c5503acc7614, type: 3}
+    m_FromMain: 0
+    m_EntryOverrideCount: 4
+  m_PrimaryLibraryGUID: 
+  m_ModificationHash: 639325954968747012
+  m_Version: 1

@@ -16,3 +16,5 @@ MonoBehaviour:
   ATK: 10
   Prefab: {fileID: 7361264942160879946, guid: b4a45029f8ce5bf4399994cff233ff0d, type: 3}
   ExpPrefab: {fileID: 0}
+  _orcAsset: {fileID: 7108339969198208228, guid: 9e1277c8c59ce7542adce0f72febb6a3, type: 3}
+  _bloodMonsterAsset: {fileID: 7108339969198208228, guid: 20b0e9d4e147fb94aafb7a6a284d94df, type: 3}

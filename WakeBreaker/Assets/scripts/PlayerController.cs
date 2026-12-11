@@ -38,7 +38,7 @@ public class PlayerController : MonoBehaviour
         if (IsGameOver())
             return;
         
-        _animator.SetBool("isMoving", _input.sqrMagnitude > 0);
+        _animator.SetBool(Constants.IsMovingString, _input.sqrMagnitude > 0);
     }
 
     public void OnMove(InputAction.CallbackContext callback)
