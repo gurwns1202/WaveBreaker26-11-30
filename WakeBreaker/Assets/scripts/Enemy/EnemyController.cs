@@ -13,6 +13,7 @@ public class EnemyController : MonoBehaviour
     {
         _rigidbody = GetComponent<Rigidbody2D>();
         _animator = GetComponent<Animator>();
+        _damageable = GetComponent<Damageable>();
     }
 
     private void Start()
@@ -22,9 +23,9 @@ public class EnemyController : MonoBehaviour
 
     private void FixedUpdate()
     {
-        if (isGameOver())
+        if (IsGameOver())
         {
-            _rigidbody.velocity = Vector2.zero;
+            _rigidbody.linearVelocity = Vector2.zero;
             return;
         }
         if (GameManager.Instance.Player == null)
@@ -35,20 +36,22 @@ public class EnemyController : MonoBehaviour
 
     private void Update()
     {
-        if (isGameOver())
+        if (IsGameOver())
         {
-            _rigidbody.velocity = Vector2.zero;
+            _rigidbody.linearVelocity = Vector2.zero;
             return;
         }
         _animator.SetBool(Constants.IsMovingString, _rigidbody.linearVelocity.sqrMagnitude > 0);
         FlipDirection();
     }
 
-    private bool isGameOver()
+    private bool IsGameOver()
     {
         if (_damageable.IsDead)
             return true;
         if (GameManager.Instance.Player == null)
+            return true;
+        if (GameManager.Instance.IsGameEnd())
             return true;
         return false;
     }

@@ -65,7 +65,11 @@ public class PlayerController : MonoBehaviour
 
     private bool IsGameOver()
     {
-        return _damageable != null && _damageable.IsDead;
+        if(_damageable != null && _damageable.IsDead)
+            return true;
+        if (GameManager.Instance.IsGameEnd())
+            return true;
+        return false;
     }
 
     

@@ -204,6 +204,8 @@ MonoBehaviour:
   _maxHealth: 20
   _invincibleTime: 0.7
   _rewardDataSo: {fileID: 11400000, guid: 87f1207622eb8dc49a010fff7241fd55, type: 2}
+  _deathAnimationTime: 0.5
+  _fadeEffectTickTime: 0.03
 --- !u!114 &7851088331317417673
 MonoBehaviour:
   m_ObjectHideFlags: 0

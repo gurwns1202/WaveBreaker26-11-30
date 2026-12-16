@@ -8,20 +8,23 @@ public class Damageable : MonoBehaviour, IMonsterDataInitializer
 [SerializeField] private int _maxHealth = 100;
 [SerializeField] private float _invincibleTime = 0.7f;
 [SerializeField] private RewardDataSo _rewardDataSo;
-[SerializeField] private float deathAnimationTime = 0.5f;
-[SerializeField] private float _fadeEffectTickTime = 0.5f;
+[SerializeField] private float _deathAnimationTime = 0.5f;
+[SerializeField] private float _fadeEffectTickTime = 0.05f;
 public bool IsDead => _currenthealth <= 0;
 public bool IsInvincible => _invincibleTimer > 0; 
 
 private SpriteRenderer _renderer;
 private Animator _animator;
 private float _invincibleTimer;
+
+
+
     private void Start()
     {
         _currenthealth = _maxHealth; 
-        _animator= GetComponent<Animator>();
         _invincibleTimer = 0;
     }
+    
 
     private void Update()
     {
@@ -33,8 +36,12 @@ private float _invincibleTimer;
 
     public void Initialize(MonsterDataSo monsterDataSo)
     {
+        _renderer = GetComponent<SpriteRenderer>();
+        _animator= GetComponent<Animator>();
+        
         _maxHealth = monsterDataSo.Hp;
         _currenthealth = monsterDataSo.Hp;
+        _renderer.color = new Color(1.0f, 1.0f, 1.0f, 1.0f);
     }
     
 
@@ -71,8 +78,6 @@ private float _invincibleTimer;
         if (gameObject.CompareTag("Enemy"))
         {
            StartCoroutine(OnDeathRoutine());
-
-
         }
         else
         {
@@ -86,7 +91,7 @@ private float _invincibleTimer;
         // Death 애니메이션 재생
         _animator.SetBool(Constants.Deathstring, true);
         //일정 초 동안 해당 코드의 작업을 멈춘다
-        yield return new WaitForSeconds(_fadeEffectTickTime);
+        yield return new WaitForSeconds(_deathAnimationTime);
         
         //Fade 효과
         var c = _renderer.color;
@@ -94,17 +99,14 @@ private float _invincibleTimer;
         {
             c.a = alpha;
             _renderer.color = c;
-            yield return null;
+            yield return new WaitForSeconds(_fadeEffectTickTime);
         }
-        
+        yield return null;
         // SpawnManager에 자기 자신을 반환
         SpawnManager.Instance.GetSpawnStrategy(SpawnManager.SpawnType.Monster)
             .Release(gameObject);
         yield break;
     }
 
-    private void OnEnable()
-    {
-        _renderer.color = new Color(1.0f, 1.0f, 1.0f, 1.0f);
-    }
+
 }
