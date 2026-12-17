@@ -13,3 +13,13 @@ MonoBehaviour:
   m_Name: StageData
   m_EditorClassIdentifier: Assembly-CSharp::StageDataSo
   StageTimer: 600
+  StartCountDown: 3
+  StageLevelDatas:
+  - Order: 1
+    StartTime: 0
+    EndTime: 300
+    MonsterDataSos: []
+  - Order: 2
+    StartTime: 300
+    EndTime: 600
+    MonsterDataSos: []

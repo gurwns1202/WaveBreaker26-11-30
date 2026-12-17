@@ -316,6 +316,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GUIManager
   GameHud: {fileID: 1379274974}
+  GameStartCountDownPopup: {fileID: 0}
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0
@@ -11128,7 +11129,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5f35c3a968b3c3e439f857cb1852bc25, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpawnManager
-  _monsterDataSo: {fileID: 11400000, guid: 8840a8a9cb4a347449725e55487645e1, type: 2}
+  stageDataSo: {fileID: 0}
   _rewardDataSo: {fileID: 11400000, guid: 87f1207622eb8dc49a010fff7241fd55, type: 2}
   _player: {fileID: 2138167994}
   _spawnMinRadius: 12
@@ -11485,6 +11486,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1386297991}
   - component: {fileID: 1386297992}
+  - component: {fileID: 1386297993}
   m_Layer: 5
   m_Name: GameStartCountDownPopup
   m_TagString: Untagged
@@ -11499,7 +11501,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1386297990}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -11529,6 +11531,20 @@ MonoBehaviour:
   peakScale: 1.3
   poopUpRatio: 0.2
   fadeOutStartRatio: 0.65
+--- !u!114 &1386297993
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1386297990}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0ed8dad0e44b2224f93ac27e16f2b132, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GUIManager
+  GameHud: {fileID: 1379274974}
+  GameStartCountDownPopup: {fileID: 1386297992}
 --- !u!1 &1538374789
 GameObject:
   m_ObjectHideFlags: 0

@@ -19,7 +19,7 @@ GameObject:
   - component: {fileID: 6364013009214096694}
   - component: {fileID: 8380033424819538550}
   m_Layer: 0
-  m_Name: Orc
+  m_Name: BaseEnemy
   m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

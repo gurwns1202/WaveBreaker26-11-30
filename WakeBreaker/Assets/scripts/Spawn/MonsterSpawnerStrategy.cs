@@ -4,15 +4,11 @@ using UnityEngine.U2D.Animation;
 
 public class MonsterSpawnerStrategy : ISpawnStrategy
 {
-    private ObjectPool<GameObject> _objectpool;
     private MonsterDataSo _monsterDataSo;
 
     public MonsterSpawnerStrategy(MonsterDataSo monsterDataSo)
     {
         _monsterDataSo = monsterDataSo;
-        _objectpool = new ObjectPool<GameObject>(OnCreate,
-            OnGet, 
-            OnRelease);
     }
     
     private GameObject OnCreate()
@@ -24,33 +20,30 @@ public class MonsterSpawnerStrategy : ISpawnStrategy
         return enemy;
     }
 
-    private void OnGet(GameObject monster)
+    public void Update()
     {
-        monster.SetActive(true);
+        
+    }
 
+
+    public GameObject SpawnObject()
+    {
+        var monster = PoolingManager.Instance.Get(_monsterDataSo.Prefab);
+        // 데이터 초기화
         var monsterDataInitializers = monster.GetComponents<IMonsterDataInitializer>();
         foreach (var initializer in monsterDataInitializers)
         {
             initializer.Initialize(_monsterDataSo);
         }
-    }
-
-    private void OnRelease(GameObject monster)
-    {
-        monster.SetActive(false);
-    }
-
-    public GameObject SpawnObject()
-    {
-        var monster = _objectpool.Get();
+        
         var library = monster.GetComponent<SpriteLibrary>();
-        library.spriteLibraryAsset = Random.value < 0.5f ? _monsterDataSo._orcAsset : _monsterDataSo._bloodMonsterAsset;
+        library.spriteLibraryAsset = _monsterDataSo.SpriteLibraryAsset;
         return monster;
         
     }
 
     public void Release(GameObject monster)
     {
-        _objectpool.Release(monster);
+        PoolingManager.Instance.Release(monster);
     }
 }

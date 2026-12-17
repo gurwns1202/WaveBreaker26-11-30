@@ -15,7 +15,7 @@ public class SpawnManager : Managers<SpawnManager>
     }
  
     // 몬스터 Prefab
-    [SerializeField]private MonsterDataSo _monsterDataSo;
+    [SerializeField]private StageDataSo stageDataSo;
     
     //Reward Data
     [SerializeField] private RewardDataSo _rewardDataSo;
@@ -38,6 +38,8 @@ public class SpawnManager : Managers<SpawnManager>
     private ObjectPool<GameObject> _rewardItempool;
 
     private Dictionary<SpawnType, ISpawnStrategy> _spawnStrategies;
+
+    private List<MonsterSpawnerStrategy> _monsterSpawners;
     
     // 스폰 경과 시간
     private float _spawnElapsedTime = 0;
@@ -48,22 +50,35 @@ public class SpawnManager : Managers<SpawnManager>
         base.Init();
         _spawnStrategies = new Dictionary<SpawnType, ISpawnStrategy>
         {
-            { SpawnType.Monster,new MonsterSpawnerStrategy(_monsterDataSo)},
             { SpawnType.RewardItem, new RewardItemSpawnStrategy(_rewardDataSo)}
         };
+        
+        _monsterSpawners = new List<MonsterSpawnerStrategy>();
+        foreach (var stageLevelData in stageDataSo.StageLevelDatas)
+        {
+            foreach (var monsterDataSo in stageLevelData.MonsterDataSos)
+            {
+                _monsterSpawners.Add(new MonsterSpawnerStrategy(monsterDataSo));
+            }
+            
+        }
     }
-
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    
     void Start()
     {
         _spawnElapsedTime = 0;
     }
-
-    // Update is called once per frame
+    
     void Update()
     {
         if(_player == null || GameManager.Instance.IsGameEnd())
             return;
+
+        for (int i = 0; i < _monsterSpawners.Count; i++)
+        {
+            _monsterSpawners[i].Update();
+        }
+        
         _spawnElapsedTime += Time.deltaTime;
         if(_spawnElapsedTime < _spawnTimer)
         {
