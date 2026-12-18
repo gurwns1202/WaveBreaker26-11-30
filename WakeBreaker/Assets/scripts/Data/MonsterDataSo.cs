@@ -7,6 +7,7 @@ public class MonsterDataSo : ScriptableObject
     public int Id;
     public int Hp;
     public int ATK;
+    public float SpawnInterval = 1f;
     public GameObject Prefab;
     public SpriteLibraryAsset SpriteLibraryAsset;
 }

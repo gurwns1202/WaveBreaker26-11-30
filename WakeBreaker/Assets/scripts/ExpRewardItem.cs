@@ -12,8 +12,7 @@ public class ExpRewardItem : MonoBehaviour
         if (playerExp != null)
         {
             playerExp.AddExp(expDataSo.RewardExp);
-            SpawnManager.Instance.GetSpawnStrategy(SpawnManager.SpawnType.RewardItem)
-                .Release(gameObject);
+            PoolingManager.Instance.Release(gameObject);
         }
     }
 }

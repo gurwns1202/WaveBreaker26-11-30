@@ -22,6 +22,7 @@ public class PoolingManager : Managers<PoolingManager>
                 go => go.SetActive(true),
                 go => go.SetActive(false));
             _pools.Add(prefeb, pool);
+            
         }
         return pool;
     }
@@ -56,6 +57,7 @@ public class PoolingManager : Managers<PoolingManager>
         if (_owners.TryGetValue(instance, out var pool))
         {
             pool.Release(instance);
+            _owners.Remove(instance);
         }
         else
         {

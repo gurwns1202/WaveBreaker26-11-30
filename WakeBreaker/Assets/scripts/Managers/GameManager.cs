@@ -16,7 +16,8 @@ public class GameManager : Managers<GameManager>
     
     public GameState GameState { get; private set; } = GameState.Start;
 
-    public float StageTimer { get; private set; }
+    public float StageTimer { get; private set; } = 0;
+    public float StageElasedTime { get; private set; } = 0;
 
 
     private void Start()
@@ -38,6 +39,8 @@ public class GameManager : Managers<GameManager>
             StageTimer = 0;
             GameOver();
         }
+
+        StageElasedTime = _stageDataSo.StageTimer - StageTimer;
         GUIManager.Instance.GameHud.SetTimer(StageTimer);
     }
 
@@ -51,7 +54,6 @@ public class GameManager : Managers<GameManager>
     private void GameOver()
     {
         GameState = GameState.End;
-        //Debug.Log("GameOver");
     }
 
     public bool IsGameEnd()

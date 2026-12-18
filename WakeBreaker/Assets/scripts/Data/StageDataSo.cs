@@ -28,6 +28,6 @@ public class StageLevelData
         Order = order;
         StartTime = startTime;
         EndTime = endTime;
-        MonsterDataSos.Clear();
+        //MonsterDataSos.Clear();
     }
 }

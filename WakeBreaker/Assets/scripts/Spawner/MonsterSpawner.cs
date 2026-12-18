@@ -2,13 +2,17 @@
 using UnityEngine.Pool;
 using UnityEngine.U2D.Animation;
 
-public class MonsterSpawnerStrategy : ISpawnStrategy
+public class MonsterSpawner
 {
     private MonsterDataSo _monsterDataSo;
+    private StageLevelData _stageLevelData;
+    private float _timer;
 
-    public MonsterSpawnerStrategy(MonsterDataSo monsterDataSo)
+    public MonsterSpawner(StageLevelData stageLevelData,MonsterDataSo monsterDataSo)
     {
+        _stageLevelData = stageLevelData;
         _monsterDataSo = monsterDataSo;
+        _timer = 0;
     }
     
     private GameObject OnCreate()
@@ -20,9 +24,21 @@ public class MonsterSpawnerStrategy : ISpawnStrategy
         return enemy;
     }
 
-    public void Update()
+    public void Update(float stageInterval ,Vector3 SpawnPosition)
     {
+        if (stageInterval < _stageLevelData.StartTime ||
+            stageInterval > _stageLevelData.EndTime)
+            return;
+        if (_monsterDataSo.SpawnInterval <= 0) 
+            return;
         
+        _timer += Time.deltaTime;
+        if (_timer < _monsterDataSo.SpawnInterval)
+            return;
+
+        _timer = 0;
+        var monster = SpawnObject();
+        monster.transform.position = SpawnPosition;
     }
 
 

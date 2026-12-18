@@ -71,8 +71,8 @@ private float _invincibleTimer;
     {
         if (_rewardDataSo != null)
         {
-            var rewardObject = SpawnManager.Instance.GetSpawnStrategy(SpawnManager.SpawnType.RewardItem)
-                .SpawnObject();
+            var rewardData = _rewardDataSo.GetRewardData();
+            var rewardObject = PoolingManager.Instance.Get(rewardData.prefab);
             rewardObject.transform.position = transform.position;
         }
         if (gameObject.CompareTag("Enemy"))
@@ -102,10 +102,8 @@ private float _invincibleTimer;
             yield return new WaitForSeconds(_fadeEffectTickTime);
         }
         yield return null;
-        // SpawnManager에 자기 자신을 반환
-        SpawnManager.Instance.GetSpawnStrategy(SpawnManager.SpawnType.Monster)
-            .Release(gameObject);
-        yield break;
+        // PoolingManager에 자기 자신을 반환
+        PoolingManager.Instance.Release(gameObject);
     }
 
 
