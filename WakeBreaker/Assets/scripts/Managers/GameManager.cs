@@ -18,17 +18,17 @@ public class GameManager : Managers<GameManager>
 
     public float StageTimer { get; private set; } = 0;
     public float StageElasedTime { get; private set; } = 0;
-
+    
+    private HUD _gameHud; 
 
     private void Start()
     {
         StageTimer = _stageDataSo.StageTimer;
         GameState = GameState.Start;
+        _gameHud = GUIManager.Instance.Show<HUD>();
        StartCoroutine(GameStartCountDownPopup());
     }
     
-    
-
     private void Update()
     {
         if (IsGameEnd())
@@ -41,13 +41,13 @@ public class GameManager : Managers<GameManager>
         }
 
         StageElasedTime = _stageDataSo.StageTimer - StageTimer;
-        GUIManager.Instance.GameHud.SetTimer(StageTimer);
+        _gameHud.SetTimer(StageTimer);
     }
 
     private IEnumerator GameStartCountDownPopup()
     {
        yield return StartCoroutine( GUIManager.Instance.
-            GameStartCountDownPopup.CountDown(_stageDataSo.StartCountDown));
+           Show<GameStartCountDownPopup>().CountDown(_stageDataSo.StartCountDown));
        GameState = GameState.Playing;
     }
 

@@ -18,8 +18,10 @@ MonoBehaviour:
   - Order: 1
     StartTime: 0
     EndTime: 300
-    MonsterDataSos: []
+    MonsterDataSos:
+    - {fileID: 11400000, guid: 8840a8a9cb4a347449725e55487645e1, type: 2}
   - Order: 2
     StartTime: 300
     EndTime: 600
-    MonsterDataSos: []
+    MonsterDataSos:
+    - {fileID: 11400000, guid: 8d0cc1ab520061f43a040a87a73b0452, type: 2}

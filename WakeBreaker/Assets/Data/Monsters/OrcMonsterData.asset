@@ -15,5 +15,6 @@ MonoBehaviour:
   Id: 0
   Hp: 20
   ATK: 10
+  SpawnInterval: 1
   Prefab: {fileID: 7361264942160879946, guid: b4a45029f8ce5bf4399994cff233ff0d, type: 3}
   SpriteLibraryAsset: {fileID: 7108339969198208228, guid: 9e1277c8c59ce7542adce0f72febb6a3, type: 3}
