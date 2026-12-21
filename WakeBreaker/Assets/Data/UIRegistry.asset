@@ -12,4 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5fe1cdae52ee3a40ae1ced5ee1dd6af, type: 3}
   m_Name: UIRegistry
   m_EditorClassIdentifier: Assembly-CSharp::UIRegistrySo
-  UIPrefabs: []
+  UIPrefabs:
+  - {fileID: 8906112404118439429, guid: e1f66cf1cfb9e284395c7592b0a2743d, type: 3}
+  - {fileID: 2785174239959833298, guid: 3182352c561d058478154e261ce3b2ec, type: 3}
+  - {fileID: 4376949671502492575, guid: 493e190d0548d5f499633dc666eea01b, type: 3}
