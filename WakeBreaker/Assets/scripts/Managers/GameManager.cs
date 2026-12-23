@@ -1,5 +1,7 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
+using System.Threading;
 using UnityEngine;
 
 
@@ -11,7 +13,16 @@ public enum GameState
 }
 public class GameManager : Managers<GameManager>
 {
-    [SerializeField] StageDataSo _stageDataSo;
+
+    private struct RewardItem
+    {
+        public Sprite Icon;
+        public int Amount;
+    }
+    
+    [SerializeField] private StageDataSo _stageDataSo;
+    [SerializeField] private ItemDataSo _itemDataSo;
+    
     public Transform Player;
     
     public GameState GameState { get; private set; } = GameState.Start;
@@ -37,7 +48,7 @@ public class GameManager : Managers<GameManager>
         if (StageTimer <= 0)
         {
             StageTimer = 0;
-            GameOver();
+            Victory();
         }
 
         StageElasedTime = _stageDataSo.StageTimer - StageTimer;
@@ -51,9 +62,41 @@ public class GameManager : Managers<GameManager>
        GameState = GameState.Playing;
     }
 
-    private void GameOver()
+    public void Victory()
     {
         GameState = GameState.End;
+
+        //보상 아이템 정보
+        List<RewardItem> rewardItems = new List<RewardItem>();
+        foreach (var rewardData in _stageDataSo.StageRewardDatas)
+        {
+            var itemData = _itemDataSo.GetItamData(rewardData.RewardItemId);
+            if (itemData != null)
+            {
+                rewardItems.Add(new RewardItem
+                {
+                    Icon = itemData.Icon,
+                    Amount = rewardData.RewardItemCount
+                });
+            }
+        }
+
+        var ui = GUIManager.Instance.Show<GameResultScene>();
+        ui.GameVictory();
+        ui.ClearRewardItems();
+
+        foreach (var rewardItem in rewardItems)
+        {
+            ui.SetRewarditem(rewardItem.Icon,rewardItem.Amount );
+        }
+        
+    }
+
+    public void GameOver()
+    {
+        GameState = GameState.End;
+        var ui = GUIManager.Instance.Show<GameResultScene>();
+        ui. GameDefeat();
     }
 
     public bool IsGameEnd()

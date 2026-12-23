@@ -23,6 +23,12 @@ private float _invincibleTimer;
     {
         _currenthealth = _maxHealth; 
         _invincibleTimer = 0;
+        if (gameObject.CompareTag("Player"))
+        {
+            var hud = GUIManager.Instance.Get<HUD>();
+            hud.SetPlayerHealth( _currenthealth,  _maxHealth );
+        }
+        
     }
     
 
@@ -60,6 +66,12 @@ private float _invincibleTimer;
         {
             _animator.SetTrigger(Constants.Hitstring);
         }
+
+        if (gameObject.CompareTag("Player"))
+        {
+            var hud = GUIManager.Instance.Get<HUD>();
+            hud.SetPlayerHealth( _currenthealth,  _maxHealth );
+        }
         
         if (_currenthealth <= 0)
         {
@@ -82,6 +94,7 @@ private float _invincibleTimer;
         else
         {
             _animator.SetBool(Constants.Deathstring, true);
+            GameManager.Instance.GameOver();
         }
     }
     

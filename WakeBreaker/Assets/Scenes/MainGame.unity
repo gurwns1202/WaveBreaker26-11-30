@@ -11049,6 +11049,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   _stageDataSo: {fileID: 11400000, guid: 25a8a90b57ebb9f4d885dd7ec87c53d6, type: 2}
+  _itemDataSo: {fileID: 11400000, guid: 1cb861dba3fe6a845bfdd8b4c54a620e, type: 2}
   Player: {fileID: 2138167997}
 --- !u!4 &866815828
 Transform:
@@ -11131,7 +11132,6 @@ MonoBehaviour:
   _player: {fileID: 2138167994}
   _spawnMinRadius: 12
   _spawnMaxRadius: 20
-  _spawnTimer: 2
 --- !u!4 &920694348
 Transform:
   m_ObjectHideFlags: 0

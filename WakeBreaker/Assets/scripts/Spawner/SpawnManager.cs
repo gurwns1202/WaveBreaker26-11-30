@@ -28,15 +28,11 @@ public class SpawnManager : Managers<SpawnManager>
     //플레이어를 중심으로 몬스터를 스폰한 최대 Radius
     [SerializeField] private float _spawnMaxRadius;
     
-    //스폰 주기
-    [SerializeField] private float _spawnTimer = 1;
     
     private ObjectPool<GameObject> _rewardItempool;
 
     private List<MonsterSpawner> _monsterSpawners;
     
-    // 스폰 경과 시간
-    private float _spawnElapsedTime;
     
 
     override protected void Init()
@@ -54,10 +50,6 @@ public class SpawnManager : Managers<SpawnManager>
         }
     }
     
-    void Start()
-    {
-        _spawnElapsedTime = 0;
-    }
     
     void Update()
     {

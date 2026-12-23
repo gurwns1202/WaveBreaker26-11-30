@@ -10,17 +10,18 @@ public class GUIManager : Managers<GUIManager>
     
     private Dictionary<Type, Component> _uis = new Dictionary<Type, Component>();
 
-    private T Get<T>() where T : Component
+    public T Get<T>() where T : Component
     {
         if (_uis.TryGetValue(typeof(T), out var cached))
             return (T)cached;
-
+        
         var prefab = uiRegistrySo.GetPrefab<T>();
         if (prefab == null)
             return null;
         var ui = Instantiate(prefab, transform);
         _uis.Add(typeof(T),ui);
         return ui;
+        
     }
 
     public T Show<T>() where T : Component

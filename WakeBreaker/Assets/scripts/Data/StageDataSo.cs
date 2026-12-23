@@ -10,8 +10,17 @@ public class StageDataSo : ScriptableObject
     public int StageTimer = 600;
     public float StartCountDown = 3;
     public List<StageLevelData> StageLevelDatas = new List<StageLevelData>();
+    public List<StagRewardData> StageRewardDatas = new List<StagRewardData>();
     
 }
+
+[Serializable]
+public class StagRewardData
+{
+    public int RewardItemId;
+    public int RewardItemCount;
+}
+
 
 [Serializable]
 

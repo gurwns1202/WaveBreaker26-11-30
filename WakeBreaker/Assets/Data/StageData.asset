@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: be6ddd9bc8674b68a7fc60470e51af09, type: 3}
   m_Name: StageData
   m_EditorClassIdentifier: Assembly-CSharp::StageDataSo
-  StageTimer: 600
+  StageTimer: 5
   StartCountDown: 3
   StageLevelDatas:
   - Order: 1
@@ -25,3 +25,8 @@ MonoBehaviour:
     EndTime: 600
     MonsterDataSos:
     - {fileID: 11400000, guid: 8d0cc1ab520061f43a040a87a73b0452, type: 2}
+  StageRewardDatas:
+  - RewardItemId: 1
+    RewardItemCount: 100
+  - RewardItemId: 2
+    RewardItemCount: 500
