@@ -56,7 +56,7 @@ public class GameResultScene : MonoBehaviour
 
     private void OnRestartButton()
     {
-        SceneFader.Instance.LoadScene("MainGame");
+        SceneLoader.Instance.LoadScene("MainGame");
     }
 
     private void OnLobbyButton()

@@ -3,8 +3,9 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-public class SceneFader : Managers<SceneFader>
+public class SceneLoader : Managers<SceneLoader>
 {
+    
     [SerializeField] private CanvasGroup canvasGroup;
     [SerializeField] private float fadeTime = 0.5f;
 

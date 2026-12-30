@@ -5,17 +5,10 @@ using UnityEngine;
 using UnityEngine.Pool;
 using Random = UnityEngine.Random;
 using System.Collections.Generic;
+using UnityEngine.Serialization;
 
 public class SpawnManager : Managers<SpawnManager>
 {
-    public enum SpawnType
-    {
-        RewardItem
-    }
- 
-    // 몬스터 Prefab
-    [SerializeField]private StageDataSo stageDataSo;
-    
     //Reward Data
     [SerializeField] private RewardDataSo _rewardDataSo;
 
@@ -33,14 +26,11 @@ public class SpawnManager : Managers<SpawnManager>
 
     private List<MonsterSpawner> _monsterSpawners;
     
-    
 
-    override protected void Init()
+    public void SetCurrentStageData(StageData stageData)
     {
-        base.Init();
-        
         _monsterSpawners = new List<MonsterSpawner>();
-        foreach (var stageLevelData in stageDataSo.StageLevelDatas)
+        foreach (var stageLevelData in stageData.StageLevelDatas)
         {
             foreach (var monsterDataSo in stageLevelData.MonsterDataSos)
             {
@@ -49,7 +39,6 @@ public class SpawnManager : Managers<SpawnManager>
             
         }
     }
-    
     
     void Update()
     {

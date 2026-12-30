@@ -12,21 +12,254 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: be6ddd9bc8674b68a7fc60470e51af09, type: 3}
   m_Name: StageData
   m_EditorClassIdentifier: Assembly-CSharp::StageDataSo
-  StageTimer: 5
-  StartCountDown: 3
-  StageLevelDatas:
-  - Order: 1
-    StartTime: 0
-    EndTime: 300
-    MonsterDataSos:
-    - {fileID: 11400000, guid: 8840a8a9cb4a347449725e55487645e1, type: 2}
-  - Order: 2
-    StartTime: 300
-    EndTime: 600
-    MonsterDataSos:
-    - {fileID: 11400000, guid: 8d0cc1ab520061f43a040a87a73b0452, type: 2}
-  StageRewardDatas:
-  - RewardItemId: 1
-    RewardItemCount: 100
-  - RewardItemId: 2
-    RewardItemCount: 500
+  StageDatabases:
+  - StageId: 1
+    StageName: "\uB4E4\uD310"
+    StageDescription: "\uBAA8\uD5D8\uC774 \uC2DC\uC791\uB418\uB294 \uD3C9\uD654\uB85C\uC6B4 \uB4E4\uD310"
+    StageMode: 0
+    StageIcon: {fileID: -6117487652570732681, guid: 8863cd1c4c2da8c44a518802cb505651, type: 3}
+    StageLevel: 1
+    StageTimer: 300
+    StartCountDown: 3
+    StageLevelDatas:
+    - Order: 1
+      StartTime: 0
+      EndTime: 150
+      MonsterDataSos:
+      - {fileID: 0}
+    - Order: 2
+      StartTime: 150
+      EndTime: 300
+      MonsterDataSos:
+      - {fileID: 0}
+    StageRewardDatas:
+    - RewardItemId: 1
+      RewardItemCount: 100
+    - RewardItemId: 2
+      RewardItemCount: 500
+  - StageId: 2
+    StageName: "\uC232"
+    StageDescription: "\uC624\uD06C\uAC00 \uC228\uC5B4 \uC788\uB294 \uC6B8\uCC3D\uD55C \uC232"
+    StageMode: 0
+    StageIcon: {fileID: -6117487652570732681, guid: 8863cd1c4c2da8c44a518802cb505651, type: 3}
+    StageLevel: 1
+    StageTimer: 300
+    StartCountDown: 3
+    StageLevelDatas:
+    - Order: 1
+      StartTime: 0
+      EndTime: 150
+      MonsterDataSos:
+      - {fileID: 0}
+    - Order: 2
+      StartTime: 150
+      EndTime: 300
+      MonsterDataSos:
+      - {fileID: 0}
+    StageRewardDatas:
+    - RewardItemId: 1
+      RewardItemCount: 150
+    - RewardItemId: 2
+      RewardItemCount: 700
+  - StageId: 3
+    StageName: "\uAC15\uAC00"
+    StageDescription: "\uBB3C\uC548\uAC1C\uAC00 \uD53C\uC5B4\uC624\uB974\uB294 \uAC15\uAC00"
+    StageMode: 0
+    StageIcon: {fileID: -6117487652570732681, guid: 8863cd1c4c2da8c44a518802cb505651, type: 3}
+    StageLevel: 2
+    StageTimer: 360
+    StartCountDown: 3
+    StageLevelDatas:
+    - Order: 1
+      StartTime: 0
+      EndTime: 180
+      MonsterDataSos:
+      - {fileID: 0}
+    - Order: 2
+      StartTime: 180
+      EndTime: 360
+      MonsterDataSos:
+      - {fileID: 0}
+    StageRewardDatas:
+    - RewardItemId: 1
+      RewardItemCount: 200
+    - RewardItemId: 2
+      RewardItemCount: 900
+  - StageId: 4
+    StageName: "\uB3D9\uAD74"
+    StageDescription: "\uBE5B\uC774 \uB2FF\uC9C0 \uC54A\uB294 \uAE4A\uC740 \uB3D9\uAD74"
+    StageMode: 1
+    StageIcon: {fileID: -6117487652570732681, guid: 8863cd1c4c2da8c44a518802cb505651, type: 3}
+    StageLevel: 2
+    StageTimer: 420
+    StartCountDown: 3
+    StageLevelDatas:
+    - Order: 1
+      StartTime: 0
+      EndTime: 210
+      MonsterDataSos:
+      - {fileID: 0}
+    - Order: 2
+      StartTime: 210
+      EndTime: 420
+      MonsterDataSos:
+      - {fileID: 0}
+      - {fileID: 0}
+    StageRewardDatas:
+    - RewardItemId: 1
+      RewardItemCount: 300
+    - RewardItemId: 2
+      RewardItemCount: 1200
+  - StageId: 5
+    StageName: "\uC0AC\uB9C9"
+    StageDescription: "\uC228\uC744 \uACF3 \uC5C6\uB294 \uB728\uAC70\uC6B4 \uC0AC\uB9C9"
+    StageMode: 1
+    StageIcon: {fileID: -6117487652570732681, guid: 8863cd1c4c2da8c44a518802cb505651, type: 3}
+    StageLevel: 3
+    StageTimer: 480
+    StartCountDown: 3
+    StageLevelDatas:
+    - Order: 1
+      StartTime: 0
+      EndTime: 240
+      MonsterDataSos:
+      - {fileID: 0}
+    - Order: 2
+      StartTime: 240
+      EndTime: 480
+      MonsterDataSos:
+      - {fileID: 0}
+      - {fileID: 0}
+    StageRewardDatas:
+    - RewardItemId: 1
+      RewardItemCount: 400
+    - RewardItemId: 2
+      RewardItemCount: 1500
+  - StageId: 6
+    StageName: "\uB2AA\uC9C0\uB300"
+    StageDescription: "\uBC1C\uC774 \uD479\uD479 \uBE60\uC9C0\uB294 \uC74C\uC0B0\uD55C \uB2AA"
+    StageMode: 1
+    StageIcon: {fileID: -6117487652570732681, guid: 8863cd1c4c2da8c44a518802cb505651, type: 3}
+    StageLevel: 3
+    StageTimer: 480
+    StartCountDown: 3
+    StageLevelDatas:
+    - Order: 1
+      StartTime: 0
+      EndTime: 240
+      MonsterDataSos:
+      - {fileID: 0}
+    - Order: 2
+      StartTime: 240
+      EndTime: 480
+      MonsterDataSos:
+      - {fileID: 0}
+      - {fileID: 0}
+    StageRewardDatas:
+    - RewardItemId: 1
+      RewardItemCount: 500
+    - RewardItemId: 2
+      RewardItemCount: 1800
+  - StageId: 7
+    StageName: "\uC124\uC6D0"
+    StageDescription: "\uB208\uBCF4\uB77C\uAC00 \uBAB0\uC544\uCE58\uB294 \uC124\uC6D0"
+    StageMode: 1
+    StageIcon: {fileID: -6117487652570732681, guid: 8863cd1c4c2da8c44a518802cb505651, type: 3}
+    StageLevel: 4
+    StageTimer: 540
+    StartCountDown: 3
+    StageLevelDatas:
+    - Order: 1
+      StartTime: 0
+      EndTime: 270
+      MonsterDataSos:
+      - {fileID: 0}
+    - Order: 2
+      StartTime: 270
+      EndTime: 540
+      MonsterDataSos:
+      - {fileID: 0}
+      - {fileID: 0}
+    StageRewardDatas:
+    - RewardItemId: 1
+      RewardItemCount: 650
+    - RewardItemId: 2
+      RewardItemCount: 2200
+  - StageId: 8
+    StageName: "\uD3D0\uD5C8"
+    StageDescription: "\uBAAC\uC2A4\uD130\uAC00 \uC810\uB839\uD55C \uC61B \uC655\uAD6D"
+    StageMode: 2
+    StageIcon: {fileID: -6117487652570732681, guid: 8863cd1c4c2da8c44a518802cb505651, type: 3}
+    StageLevel: 4
+    StageTimer: 600
+    StartCountDown: 3
+    StageLevelDatas:
+    - Order: 1
+      StartTime: 0
+      EndTime: 300
+      MonsterDataSos:
+      - {fileID: 0}
+      - {fileID: 0}
+    - Order: 2
+      StartTime: 300
+      EndTime: 600
+      MonsterDataSos:
+      - {fileID: 0}
+      - {fileID: 0}
+    StageRewardDatas:
+    - RewardItemId: 1
+      RewardItemCount: 800
+    - RewardItemId: 2
+      RewardItemCount: 2700
+  - StageId: 9
+    StageName: "\uD654\uC0B0"
+    StageDescription: "\uC6A9\uC554\uC774 \uB053\uC5B4\uC624\uB974\uB294 \uD654\uC0B0"
+    StageMode: 2
+    StageIcon: {fileID: -6117487652570732681, guid: 8863cd1c4c2da8c44a518802cb505651, type: 3}
+    StageLevel: 5
+    StageTimer: 600
+    StartCountDown: 3
+    StageLevelDatas:
+    - Order: 1
+      StartTime: 0
+      EndTime: 300
+      MonsterDataSos:
+      - {fileID: 0}
+      - {fileID: 0}
+    - Order: 2
+      StartTime: 300
+      EndTime: 600
+      MonsterDataSos:
+      - {fileID: 0}
+      - {fileID: 0}
+    StageRewardDatas:
+    - RewardItemId: 1
+      RewardItemCount: 1000
+    - RewardItemId: 2
+      RewardItemCount: 3300
+  - StageId: 10
+    StageName: "\uB9C8\uC655\uC131"
+    StageDescription: "\uB9C8\uC9C0\uB9C9 \uACB0\uC804\uC774 \uAE30\uB2E4\uB9AC\uB294 \uC131"
+    StageMode: 2
+    StageIcon: {fileID: -6117487652570732681, guid: 8863cd1c4c2da8c44a518802cb505651, type: 3}
+    StageLevel: 5
+    StageTimer: 600
+    StartCountDown: 3
+    StageLevelDatas:
+    - Order: 1
+      StartTime: 0
+      EndTime: 300
+      MonsterDataSos:
+      - {fileID: 0}
+      - {fileID: 0}
+    - Order: 2
+      StartTime: 300
+      EndTime: 600
+      MonsterDataSos:
+      - {fileID: 0}
+      - {fileID: 0}
+    StageRewardDatas:
+    - RewardItemId: 1
+      RewardItemCount: 1300
+    - RewardItemId: 2
+      RewardItemCount: 4000
