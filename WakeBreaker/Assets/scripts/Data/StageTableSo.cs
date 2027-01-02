@@ -29,20 +29,20 @@ public class StageTableSo : ScriptableObject
         UnityEditor.AssetDatabase.SaveAssets();
     }
 
-    private StageData Create(int id, string stageName, string desc, StageMode mode,
+    public static StageData Create(int id, string stageName, string desc, StageMode mode,
         int level, int timer, int exp, int gold)
     {
-        var ork = UnityEditor.AssetDatabase.LoadAssetAtPath<MonsterDataSo>("Assets/Data/Monsters/OrkMonsterData.asset");
+        var orc = UnityEditor.AssetDatabase.LoadAssetAtPath<MonsterDataSo>("Assets/Data/Monsters/OrcMonsterData.asset");
         var blood =
             UnityEditor.AssetDatabase.LoadAssetAtPath<MonsterDataSo>("Assets/Data/Monsters/BloodMonsterData.asset");
 
         var first = new StageLevelData(1, 0, timer / 2f);
-        first.MonsterDataSos.Add(ork);
+        first.MonsterDataSos.Add(orc);
         if (mode == StageMode.Hard) first.MonsterDataSos.Add(blood);
 
         var second = new StageLevelData(2, timer / 2f, timer);
         second.MonsterDataSos.Add(blood);
-        if (mode != StageMode.Easy) second.MonsterDataSos.Add(ork);
+        if (mode != StageMode.Easy) second.MonsterDataSos.Add(orc);
 
         return new StageData
         {
@@ -59,6 +59,13 @@ public class StageTableSo : ScriptableObject
                 new StageRewardData { RewardItemId = 2, RewardItemCount = gold },
             }
         };
+    }
+
+    public static StageData GetDefaultStageData()
+    {
+        return Create(
+            1, "들판", "모험이 시작되는 평화로운 들판", 
+            StageMode.Easy, 1, 300, 100, 500);
     }
 #endif
 }

@@ -56,12 +56,12 @@ public class GameResultScene : MonoBehaviour
 
     private void OnRestartButton()
     {
-        SceneLoader.Instance.LoadScene("MainGame");
+        SceneLoader.Instance.LoadScene(SceneName.MainGame);
     }
 
     private void OnLobbyButton()
     {
-        Debug.Log("OnLobbyButton");
+        SceneLoader.Instance.LoadScene(SceneName.Lobby);
     }
     
     private void OnEnable()

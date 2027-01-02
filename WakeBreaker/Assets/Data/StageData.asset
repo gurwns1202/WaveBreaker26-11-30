@@ -19,19 +19,19 @@ MonoBehaviour:
     StageMode: 0
     StageIcon: {fileID: -6117487652570732681, guid: 8863cd1c4c2da8c44a518802cb505651, type: 3}
     StageLevel: 1
-    StageTimer: 300
+    StageTimer: 10
     StartCountDown: 3
     StageLevelDatas:
     - Order: 1
       StartTime: 0
       EndTime: 150
       MonsterDataSos:
-      - {fileID: 0}
+      - {fileID: 11400000, guid: 8840a8a9cb4a347449725e55487645e1, type: 2}
     - Order: 2
       StartTime: 150
       EndTime: 300
       MonsterDataSos:
-      - {fileID: 0}
+      - {fileID: 11400000, guid: 8d0cc1ab520061f43a040a87a73b0452, type: 2}
     StageRewardDatas:
     - RewardItemId: 1
       RewardItemCount: 100
@@ -50,12 +50,12 @@ MonoBehaviour:
       StartTime: 0
       EndTime: 150
       MonsterDataSos:
-      - {fileID: 0}
+      - {fileID: 11400000, guid: 8840a8a9cb4a347449725e55487645e1, type: 2}
     - Order: 2
       StartTime: 150
       EndTime: 300
       MonsterDataSos:
-      - {fileID: 0}
+      - {fileID: 11400000, guid: 8d0cc1ab520061f43a040a87a73b0452, type: 2}
     StageRewardDatas:
     - RewardItemId: 1
       RewardItemCount: 150
@@ -74,12 +74,12 @@ MonoBehaviour:
       StartTime: 0
       EndTime: 180
       MonsterDataSos:
-      - {fileID: 0}
+      - {fileID: 11400000, guid: 8840a8a9cb4a347449725e55487645e1, type: 2}
     - Order: 2
       StartTime: 180
       EndTime: 360
       MonsterDataSos:
-      - {fileID: 0}
+      - {fileID: 11400000, guid: 8d0cc1ab520061f43a040a87a73b0452, type: 2}
     StageRewardDatas:
     - RewardItemId: 1
       RewardItemCount: 200
@@ -98,13 +98,13 @@ MonoBehaviour:
       StartTime: 0
       EndTime: 210
       MonsterDataSos:
-      - {fileID: 0}
+      - {fileID: 11400000, guid: 8840a8a9cb4a347449725e55487645e1, type: 2}
     - Order: 2
       StartTime: 210
       EndTime: 420
       MonsterDataSos:
-      - {fileID: 0}
-      - {fileID: 0}
+      - {fileID: 11400000, guid: 8d0cc1ab520061f43a040a87a73b0452, type: 2}
+      - {fileID: 11400000, guid: 8840a8a9cb4a347449725e55487645e1, type: 2}
     StageRewardDatas:
     - RewardItemId: 1
       RewardItemCount: 300
@@ -123,13 +123,13 @@ MonoBehaviour:
       StartTime: 0
       EndTime: 240
       MonsterDataSos:
-      - {fileID: 0}
+      - {fileID: 11400000, guid: 8840a8a9cb4a347449725e55487645e1, type: 2}
     - Order: 2
       StartTime: 240
       EndTime: 480
       MonsterDataSos:
-      - {fileID: 0}
-      - {fileID: 0}
+      - {fileID: 11400000, guid: 8d0cc1ab520061f43a040a87a73b0452, type: 2}
+      - {fileID: 11400000, guid: 8840a8a9cb4a347449725e55487645e1, type: 2}
     StageRewardDatas:
     - RewardItemId: 1
       RewardItemCount: 400
@@ -148,13 +148,13 @@ MonoBehaviour:
       StartTime: 0
       EndTime: 240
       MonsterDataSos:
-      - {fileID: 0}
+      - {fileID: 11400000, guid: 8840a8a9cb4a347449725e55487645e1, type: 2}
     - Order: 2
       StartTime: 240
       EndTime: 480
       MonsterDataSos:
-      - {fileID: 0}
-      - {fileID: 0}
+      - {fileID: 11400000, guid: 8d0cc1ab520061f43a040a87a73b0452, type: 2}
+      - {fileID: 11400000, guid: 8840a8a9cb4a347449725e55487645e1, type: 2}
     StageRewardDatas:
     - RewardItemId: 1
       RewardItemCount: 500
@@ -173,13 +173,13 @@ MonoBehaviour:
       StartTime: 0
       EndTime: 270
       MonsterDataSos:
-      - {fileID: 0}
+      - {fileID: 11400000, guid: 8840a8a9cb4a347449725e55487645e1, type: 2}
     - Order: 2
       StartTime: 270
       EndTime: 540
       MonsterDataSos:
-      - {fileID: 0}
-      - {fileID: 0}
+      - {fileID: 11400000, guid: 8d0cc1ab520061f43a040a87a73b0452, type: 2}
+      - {fileID: 11400000, guid: 8840a8a9cb4a347449725e55487645e1, type: 2}
     StageRewardDatas:
     - RewardItemId: 1
       RewardItemCount: 650
@@ -198,14 +198,14 @@ MonoBehaviour:
       StartTime: 0
       EndTime: 300
       MonsterDataSos:
-      - {fileID: 0}
-      - {fileID: 0}
+      - {fileID: 11400000, guid: 8840a8a9cb4a347449725e55487645e1, type: 2}
+      - {fileID: 11400000, guid: 8d0cc1ab520061f43a040a87a73b0452, type: 2}
     - Order: 2
       StartTime: 300
       EndTime: 600
       MonsterDataSos:
-      - {fileID: 0}
-      - {fileID: 0}
+      - {fileID: 11400000, guid: 8d0cc1ab520061f43a040a87a73b0452, type: 2}
+      - {fileID: 11400000, guid: 8840a8a9cb4a347449725e55487645e1, type: 2}
     StageRewardDatas:
     - RewardItemId: 1
       RewardItemCount: 800
@@ -224,14 +224,14 @@ MonoBehaviour:
       StartTime: 0
       EndTime: 300
       MonsterDataSos:
-      - {fileID: 0}
-      - {fileID: 0}
+      - {fileID: 11400000, guid: 8840a8a9cb4a347449725e55487645e1, type: 2}
+      - {fileID: 11400000, guid: 8d0cc1ab520061f43a040a87a73b0452, type: 2}
     - Order: 2
       StartTime: 300
       EndTime: 600
       MonsterDataSos:
-      - {fileID: 0}
-      - {fileID: 0}
+      - {fileID: 11400000, guid: 8d0cc1ab520061f43a040a87a73b0452, type: 2}
+      - {fileID: 11400000, guid: 8840a8a9cb4a347449725e55487645e1, type: 2}
     StageRewardDatas:
     - RewardItemId: 1
       RewardItemCount: 1000
@@ -250,14 +250,14 @@ MonoBehaviour:
       StartTime: 0
       EndTime: 300
       MonsterDataSos:
-      - {fileID: 0}
-      - {fileID: 0}
+      - {fileID: 11400000, guid: 8840a8a9cb4a347449725e55487645e1, type: 2}
+      - {fileID: 11400000, guid: 8d0cc1ab520061f43a040a87a73b0452, type: 2}
     - Order: 2
       StartTime: 300
       EndTime: 600
       MonsterDataSos:
-      - {fileID: 0}
-      - {fileID: 0}
+      - {fileID: 11400000, guid: 8d0cc1ab520061f43a040a87a73b0452, type: 2}
+      - {fileID: 11400000, guid: 8840a8a9cb4a347449725e55487645e1, type: 2}
     StageRewardDatas:
     - RewardItemId: 1
       RewardItemCount: 1300

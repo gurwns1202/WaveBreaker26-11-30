@@ -94,7 +94,7 @@ private float _invincibleTimer;
         else
         {
             _animator.SetBool(Constants.Deathstring, true);
-            GameManager.Instance.GameOver();
+            LevelManager.Instance.GameOver();
         }
     }
     

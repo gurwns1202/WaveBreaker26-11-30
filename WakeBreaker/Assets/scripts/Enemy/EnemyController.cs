@@ -18,7 +18,7 @@ public class EnemyController : MonoBehaviour
 
     private void Start()
     {
-        _target = GameManager.Instance.Player;
+        _target = LevelManager.Instance.Player;
     }
 
     private void FixedUpdate()
@@ -28,7 +28,7 @@ public class EnemyController : MonoBehaviour
             _rigidbody.linearVelocity = Vector2.zero;
             return;
         }
-        if (GameManager.Instance.Player == null)
+        if (LevelManager.Instance.Player == null)
             return;
         Vector3 direction = (_target.position - transform.position).normalized;
         _rigidbody.linearVelocity = direction * _speed;
@@ -49,9 +49,9 @@ public class EnemyController : MonoBehaviour
     {
         if (_damageable.IsDead)
             return true;
-        if (GameManager.Instance.Player == null)
+        if (LevelManager.Instance.Player == null)
             return true;
-        if (GameManager.Instance.IsGameEnd())
+        if (LevelManager.Instance.IsGameEnd())
             return true;
         return false;
     }

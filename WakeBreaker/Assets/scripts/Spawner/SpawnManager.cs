@@ -25,9 +25,21 @@ public class SpawnManager : Managers<SpawnManager>
     private ObjectPool<GameObject> _rewardItempool;
 
     private List<MonsterSpawner> _monsterSpawners;
-    
 
-    public void SetCurrentStageData(StageData stageData)
+    private void Start()
+    {
+#if UNITY_EDITOR
+        
+        if (GameManager.Instance.CurrentStageData == null) ;
+        {
+            SetCurrentStageData(StageTableSo.GetDefaultStageData());
+            return;
+        }
+#endif
+        SetCurrentStageData(GameManager.Instance.CurrentStageData);
+    }
+
+    void SetCurrentStageData(StageData stageData)
     {
         _monsterSpawners = new List<MonsterSpawner>();
         foreach (var stageLevelData in stageData.StageLevelDatas)
@@ -42,13 +54,13 @@ public class SpawnManager : Managers<SpawnManager>
     
     void Update()
     {
-        if(_player == null || GameManager.Instance.IsGameEnd())
+        if(_player == null || LevelManager.Instance.IsGameEnd())
             return;
 
         foreach (var monsterSpawnerStrategy in _monsterSpawners)
         {
             monsterSpawnerStrategy.Update(
-                GameManager.Instance.StageElasedTime,GetSpawnPositionOnPlayer());
+                LevelManager.Instance.StageElasedTime,GetSpawnPositionOnPlayer());
         }
     }
     

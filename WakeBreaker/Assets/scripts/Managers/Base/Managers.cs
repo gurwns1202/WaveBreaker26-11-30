@@ -12,7 +12,7 @@ public class Managers<T> : MonoBehaviour
     {
         _instance = GetComponent<T>();
         Init();
-
+        Debug.Log("[Managers] " + typeof(T).Name);
     }
 
     protected virtual void Init()

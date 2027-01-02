@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 75ec1fc5f69bb7741bda86851820b7ad, type: 3}
   m_Name: OrcMonsterData
   m_EditorClassIdentifier: Assembly-CSharp::MonsterDataSo
-  Id: 2
+  Id: 1
   Hp: 20
   ATK: 5
   SpawnInterval: 1
